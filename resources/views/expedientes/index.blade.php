@@ -35,6 +35,12 @@
         background: var(--primary-light);
         border-left: 4px solid var(--primary);
     }
+
+    @media (max-width: 960px) {
+        .expediente-layout {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 
 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">

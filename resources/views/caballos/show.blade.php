@@ -43,6 +43,24 @@
         font-weight: 800;
         color: var(--text-dark);
     }
+
+    @media (max-width: 900px) {
+        .patient-header-card {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .vitals-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .vitals-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 
 <div class="patient-header-card">

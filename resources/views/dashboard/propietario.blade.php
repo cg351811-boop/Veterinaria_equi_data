@@ -35,6 +35,21 @@
         transform: translateY(-3px);
         box-shadow: 0 8px 20px rgba(0,0,0,0.04);
     }
+
+    @media (max-width: 768px) {
+        .owner-banner {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .horse-card-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 
 <div class="owner-banner">

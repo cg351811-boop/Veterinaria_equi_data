@@ -22,6 +22,12 @@
         transform: translateY(-2px);
         box-shadow: 0 4px 15px rgba(0,0,0,0.03);
     }
+
+    @media (max-width: 480px) {
+        .owner-card-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 
 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">

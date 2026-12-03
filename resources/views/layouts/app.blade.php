@@ -515,19 +515,170 @@
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(194, 98, 43, 0.1);
         }
+
+        /* BOTÓN HAMBURGUESA Y BACKDROP MÓVIL */
+        .mobile-menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #FFFFFF;
+            color: var(--text-dark);
+            font-size: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .sidebar-close-btn {
+            display: none;
+            margin-left: auto;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #FAFAFA;
+            color: var(--text-dark);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 95;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
+        }
+
+        /* RESPONSIVE TABLET Y MÓVIL */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+                overflow-y: auto;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .mobile-menu-btn,
+            .sidebar-close-btn {
+                display: inline-flex;
+            }
+
+            .topbar {
+                padding: 12px 18px;
+                height: auto;
+                min-height: 64px;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                flex: 1;
+                width: auto;
+                min-width: 180px;
+            }
+
+            .hospital-status {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-container {
+                padding: 16px 14px 40px;
+            }
+
+            .search-box {
+                order: 3;
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+
+            .topbar-actions {
+                margin-left: auto;
+                gap: 8px;
+            }
+
+            .btn-primary-action,
+            .btn-secondary-action {
+                padding: 8px 12px;
+                font-size: 12.5px;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+
+            .card-header {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .card-body {
+                padding: 16px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .data-table {
+                min-width: 620px;
+            }
+
+            .content-container [style*="display: flex"][style*="justify-content: space-between"] {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .content-container [style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .content-container [style*="max-width:"] {
+                max-width: 100% !important;
+            }
+
+            .dropdown-menu {
+                right: 0;
+                max-width: calc(100vw - 24px);
+            }
+        }
     </style>
     @yield('styles')
 </head>
 <body>
 
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
     <!-- SIDEBAR EQUIDATA -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="appSidebar">
         <div class="brand-box">
             <img src="{{ asset('images/logo_equidata.png') }}" class="brand-logo-img" alt="Equidata Logo">
             <div>
                 <div class="brand-title">Equi<span>data</span></div>
                 <div class="brand-subtitle">Clínica & Software Equino</div>
             </div>
+            <button type="button" class="sidebar-close-btn" onclick="toggleSidebar(false)" aria-label="Cerrar menú">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
         <div class="role-badge-pill">
@@ -658,6 +809,10 @@
     <div class="main-wrapper">
         <!-- TOPBAR -->
         <header class="topbar">
+            <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <form action="{{ route('caballos.index') }}" method="GET">
@@ -756,6 +911,21 @@
         function toggleDropdown() {
             document.getElementById('quickMenu').classList.toggle('show');
         }
+
+        function toggleSidebar(forceState) {
+            var sidebar = document.getElementById('appSidebar');
+            var backdrop = document.getElementById('sidebarBackdrop');
+            var shouldOpen = typeof forceState === 'boolean' ? forceState : !sidebar.classList.contains('open');
+            sidebar.classList.toggle('open', shouldOpen);
+            backdrop.classList.toggle('show', shouldOpen);
+            document.body.style.overflow = shouldOpen ? 'hidden' : '';
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                toggleSidebar(false);
+            }
+        });
 
         window.onclick = function(event) {
             if (!event.target.closest('.dropdown')) {

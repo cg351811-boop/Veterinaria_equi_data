@@ -104,6 +104,40 @@
         gap: 24px;
     }
 
+    @media (max-width: 1100px) {
+        .kpi-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .welcome-hero {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-size: 21px;
+        }
+
+        .hero-actions {
+            flex-wrap: wrap;
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .kpi-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
     .data-table {
         width: 100%;
         border-collapse: collapse;

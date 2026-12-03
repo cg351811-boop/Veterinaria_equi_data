@@ -230,6 +230,54 @@
             font-weight: 600;
             margin-top: 5px;
         }
+
+        @media (max-width: 960px) {
+            body {
+                flex-direction: column;
+            }
+
+            .login-sidebar {
+                max-width: 100%;
+                padding: 36px 28px;
+                flex: none;
+                gap: 28px;
+            }
+
+            .hero-banner {
+                flex: none;
+                padding: 36px 28px;
+                min-height: 260px;
+            }
+
+            .hero-heading {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .login-sidebar {
+                padding: 24px 18px;
+            }
+
+            .welcome-title {
+                font-size: 24px;
+            }
+
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .hero-banner {
+                padding: 28px 18px;
+                min-height: 220px;
+            }
+
+            .hero-heading {
+                font-size: 22px;
+            }
+        }
     </style>
 </head>
 <body>
