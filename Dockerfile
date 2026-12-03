@@ -9,8 +9,8 @@ COPY vite.config.js tailwind.config.js postcss.config.js ./
 COPY resources/ ./resources/
 RUN npm run build
 
-# Etapa 2: Servidor web PHP 8.3 + Apache para Laravel 12
-FROM php:8.3-apache
+# Etapa 2: Servidor web PHP 8.4 + Apache para Laravel 12
+FROM php:8.4-apache
 
 # Instalar herramientas base y extensiones PHP requeridas
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
-RUN install-php-extensions pdo_pgsql pgsql pdo_mysql gd zip bcmath opcache \
+RUN install-php-extensions pdo_pgsql pgsql pdo_mysql gd zip bcmath intl opcache \
     && a2enmod rewrite headers
 
 # Configurar Apache apuntando a /var/www/html/public con soporte .htaccess
