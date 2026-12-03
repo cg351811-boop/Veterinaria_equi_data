@@ -12,32 +12,16 @@ RUN npm run build
 # Etapa 2: Servidor web PHP 8.3 + Apache para Laravel 12
 FROM php:8.3-apache
 
-# Instalar dependencias del sistema y extensiones PHP requeridas
+# Instalar herramientas base y extensiones PHP requeridas
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     unzip \
-    libpq-dev \
-    libzip-dev \
-    libpng-dev \
-    libjpeg62-turbo-dev \
-    libfreetype6-dev \
-    libwebp-dev \
-    libonig-dev \
-    libxml2-dev \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j"$(nproc)" \
-        pdo \
-        pdo_pgsql \
-        pgsql \
-        pdo_mysql \
-        pdo_sqlite \
-        mbstring \
-        bcmath \
-        zip \
-        gd \
-        opcache \
-    && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+
+RUN install-php-extensions pdo_pgsql pgsql pdo_mysql gd zip bcmath opcache \
+    && a2enmod rewrite headers
 
 # Configurar Apache apuntando a /var/www/html/public con soporte .htaccess
 RUN printf '<VirtualHost *:80>\n\

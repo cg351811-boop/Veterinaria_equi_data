@@ -84,8 +84,8 @@ if [ "$USER_COUNT" = "0" ]; then
 fi
 
 # 6. Cachear rutas y vistas para producción
-php artisan route:cache
-php artisan view:cache
+php artisan route:cache || true
+php artisan view:cache || true
 
 echo "[Equidata] Iniciando Apache en el puerto ${PORT}..."
 exec apache2-foreground
